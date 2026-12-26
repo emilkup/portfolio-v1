@@ -1,30 +1,25 @@
 # Portfolio v1
 
-Das ist mein altes Portfolio. Ich baue die Seite gerade von Grund auf neu und wollte den alten ASCII-Hintergrund hier behalten.
+So sah [kupietz.dev](https://kupietz.dev/) im Sommer 2026 aus. Gerade baue ich mein Portfolio von Grund auf neu.
 
-![Mein Schriftzug in einem Feld aus farbigen ASCII-Zeichen](docs/portfolio.png)
+![ASCII-Schriftzug vor farbigen Textzeilen auf schwarzem Grund](docs/portfolio.png)
 
-Hinter meinem Namen bewegen sich [30 kurze Sätze](src/fullscreen-site.tsx#L15-L54). Einer davon passt ganz gut zum Umbau.
+Die Idee für den Hintergrund kam vom [ASCII-Intro von Midjourney Medical](https://www.midjourney.com/medical). Für meine Version habe ich [30 kurze Sätze](src/fullscreen-site.tsx#L15-L54) auf 16 Zeilen verteilt. Der Mauszeiger zieht die Buchstaben mit, und für einen Moment bleibt seine Spur im Text sichtbar.
 
-> what survives the rewrite was probably the real idea
+<details>
+<summary>Technik und lokaler Start</summary>
 
-Zieh die Maus oder den Finger durchs Bild, um die Buchstaben zu verschieben. Ein Klick oder Tipp löst eine Welle aus. Unten rechts kannst du den Ton einschalten.
+Die Seite ist mit React und TypeScript gebaut. [WebGL 2](src/swirl/renderer.ts) zeichnet die Buchstaben, die [Web Audio API](lib/sound.ts) erzeugt den Klang. Für den [Schriftzug](src/wordmark.ts) habe ich Glenn Chappells [FIGlet Slant](https://github.com/patorjk/figlet.js/blob/master/fonts/Slant.flf) über figlet.js verwendet.
 
-## Lokal starten
-
-Du brauchst Node.js, npm und einen Browser mit WebGL 2. Getestet mit Node.js 24.
+Getestet mit Node.js 24 und npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Mit `npm run build` erstellst du die statische Seite in `dist/`. Mit `npm run preview` kannst du sie lokal ansehen.
+`npm run build` erzeugt die statische Seite in `dist/`. `npm run preview` startet die lokale Vorschau.
 
-## Wie der Effekt entsteht
+</details>
 
-Die Idee für die Animation kam vom [ASCII-Intro von Midjourney Medical](https://www.midjourney.com/medical). Für meine Version habe ich [die Bewegung der Zeichen](src/swirl/vortex-field.ts) mit [WebGL 2](src/swirl/renderer.ts) umgesetzt. Der [Klang](lib/sound.ts) entsteht direkt im Browser über die Web Audio API.
-
-Der [Schriftzug](src/wordmark.ts) wurde mit [FIGlet Slant](https://github.com/patorjk/figlet.js/blob/master/fonts/Slant.flf) von Glenn Chappell über figlet.js erzeugt. Das Repo enthält nur den fertigen Schriftzug.
-
-Mein Code steht unter der [MIT-Lizenz](LICENSE).
+[MIT-Lizenz](LICENSE)
